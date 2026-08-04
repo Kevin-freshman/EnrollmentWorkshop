@@ -1,34 +1,59 @@
 # HKUST Enrollment Workshop
 
-## Phase 1 — Survey
+一个面向 HKUST 同学的选课 Workshop 项目。项目分为需求调查和 Workshop 网页两部分，网页可直接部署到 GitHub Pages。
 
-The workbook `HKUST_Enrollment_Workshop_Survey_Design.xlsx` contains:
+## Phase 1 · Survey
 
-- Microsoft Forms settings for responses from HKUST organization accounts.
-- A question-by-question Form Blueprint.
-- A Responses schema aligned with the survey fields.
-- Data validation and organizer-only tracking fields.
-- A formula-driven Dashboard for demand analysis.
+调查文件：
 
-## Recommended workflow
+- `HKUST_Enrollment_Workshop_Survey_Design.xlsx`：表格设计、回复结构与 Dashboard。
+- `HKUST_Enrollment_Workshop_Forms_Quick_Import_v2.docx`：用于 Microsoft Forms 快速导入的问题文件。
 
-1. Build the survey in Microsoft Forms using the `Form Blueprint` sheet.
-2. Restrict access to the HKUST organization and record respondent identity.
-3. Export or link responses to Excel.
-4. Paste aligned response columns into the `Responses` sheet.
-5. Review the `Dashboard`, urgent needs, open questions, and consent fields.
-6. Use approved aggregate findings to plan the Workshop website.
+Microsoft Forms 建议设置：
 
-## Privacy rule
+- 只有 HKUST Connect 用户可以响应。
+- 记录姓名。
+- 每人一个答案。
+- Workshop topics 和 availability 允许多选。
 
-Do not publish HKUST email addresses, names, or identifiable free-text responses. Only use aggregate results and questions with explicit anonymous-quote consent.
+## Phase 2 · Website
 
-## Next code phase
+网站文件：
 
-Place website source files in this project directory. A later phase can add:
+- `index.html`：页面内容与结构。
+- `styles.css`：视觉设计与移动端适配。
+- `app.js`：交互、准备清单和内容配置读取。
+- `data/workshop-content.json`：表单链接、日期、地点与语言。
 
-- `index.html`
-- `styles.css`
-- `app.js`
-- `data/workshop-content.json`
-- an optional conversion script from reviewed Excel/CSV data to anonymous website content
+### 接上 Microsoft Forms
+
+打开 `data/workshop-content.json`，把：
+
+```json
+"surveyUrl": "PASTE_MICROSOFT_FORMS_LINK_HERE"
+```
+
+替换为 Microsoft Forms 中“收集回复”复制出的链接。日期和地点确定后，也在同一文件修改。
+
+### 本地预览
+
+不要直接双击 `index.html` 测试 JSON。请在项目目录运行：
+
+```powershell
+python -m http.server 8000
+```
+
+然后打开 `http://localhost:8000`。
+
+### GitHub Pages 发布
+
+1. 将网页文件 commit 并 push 到 `main`。
+2. 在 GitHub 仓库打开 `Settings` → `Pages`。
+3. Source 选择 `Deploy from a branch`。
+4. Branch 选择 `main`，目录选择 `/ (root)`，保存。
+
+## Privacy
+
+不要在网页公开姓名、HKUST 邮箱或可识别身份的自由回答。只展示汇总结果，以及获得明确匿名引用同意的问题。
+
+本网页提供同学经验分享，不替代 HKUST 官方政策或 academic advisor 的正式意见。

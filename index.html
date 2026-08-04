@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="HKUST Enrollment Workshop：从需求调查到选课准备、排课和问题处理的一站式学生指南。">
+  <meta name="theme-color" content="#f7f2e8">
+  <title>HKUST Enrollment Workshop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header" id="siteHeader">
+    <a class="brand" href="#home" aria-label="返回首页">
+      <span class="brand-mark" aria-hidden="true">E</span>
+      <span class="brand-copy">
+        <strong>Enrollment Workshop</strong>
+        <small>HKUST · student-made</small>
+      </span>
+    </a>
+
+    <button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="siteNav">
+      <span></span><span></span><span></span>
+      <span class="sr-only">打开导航</span>
+    </button>
+
+    <nav class="site-nav" id="siteNav" aria-label="主要导航">
+      <a href="#roadmap">选课流程</a>
+      <a href="#topics">Workshop 内容</a>
+      <a href="#checklist">准备清单</a>
+      <a href="#faq">FAQ</a>
+      <a class="nav-cta" href="#survey" data-survey-link>填写需求调查 <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="heroTitle">
+      <svg class="doodle doodle-star" viewBox="0 0 80 80" aria-hidden="true">
+        <path d="M40 8 48 31 72 35 52 49 57 72 40 59 22 72 28 49 8 35 32 31Z"/>
+      </svg>
+      <svg class="doodle doodle-route" viewBox="0 0 180 110" aria-hidden="true">
+        <path d="M8 89C31 21 64 103 92 49c23-44 47 7 77-31"/>
+        <path d="m153 17 16 1-4 15"/>
+      </svg>
+      <svg class="doodle doodle-book" viewBox="0 0 90 90" aria-hidden="true">
+        <path d="M12 21c13-5 24-3 33 5v48c-9-8-20-10-33-5V21Zm66 0c-13-5-24-3-33 5v48c9-8 20-10 33-5V21Z"/>
+      </svg>
+
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span>01</span> HKUST / COURSE ENROLLMENT</p>
+        <h1 id="heroTitle">Choose courses.<br><em>Keep your calm.</em></h1>
+        <p class="hero-lead">把选课从一团乱线，整理成一张能看懂、能执行的路线图。</p>
+        <p class="hero-note">我们会根据大家的真实需求准备 Workshop：从选课计划、SIS 操作，到 quota、waitlist 和时间冲突。</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#survey" data-survey-link>
+            <span>填写 3–5 分钟需求调查</span><span aria-hidden="true">↗</span>
+          </a>
+          <a class="button button-ghost" href="#roadmap">先看选课路线 <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="privacy-line"><span aria-hidden="true">●</span> 仅限 HKUST Connect · 姓名与邮箱不会公开</p>
+      </div>
+
+      <aside class="workshop-pass reveal" aria-label="Workshop 当前信息">
+        <span class="tape" aria-hidden="true"></span>
+        <div class="pass-head">
+          <span>WORKSHOP PASS</span>
+          <span class="status-dot"><i></i> PLANNING</span>
+        </div>
+        <div class="pass-stamp" aria-hidden="true">UST<br>ENROLL</div>
+        <dl class="pass-details">
+          <div><dt>WHEN</dt><dd id="workshopDate">根据调查反馈确定</dd></div>
+          <div><dt>WHERE</dt><dd id="workshopVenue">HKUST · 地点待定</dd></div>
+          <div><dt>LANGUAGE</dt><dd id="workshopLanguage">中文 + English</dd></div>
+          <div><dt>FOR</dt><dd>想把选课搞明白的你</dd></div>
+        </dl>
+        <p class="pass-message" id="workshopStatus">正在收集问题，Workshop 内容会跟着大家的需求更新。</p>
+        <span class="pass-number">#2026 / 01</span>
+      </aside>
+
+      <a class="scroll-cue" href="#roadmap"><span>SCROLL TO EXPLORE</span><i aria-hidden="true"></i></a>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div>
+        <span>PLAN YOUR COURSES</span><i>✦</i><span>BUILD YOUR TIMETABLE</span><i>✦</i><span>ENROLL WITH CONFIDENCE</span><i>✦</i>
+        <span>PLAN YOUR COURSES</span><i>✦</i><span>BUILD YOUR TIMETABLE</span><i>✦</i><span>ENROLL WITH CONFIDENCE</span><i>✦</i>
+      </div>
+    </div>
+
+    <section class="section roadmap-section" id="roadmap" aria-labelledby="roadmapTitle">
+      <div class="section-heading reveal">
+        <p class="eyebrow"><span>02</span> THE ROADMAP</p>
+        <h2 id="roadmapTitle">选课不是一次点击，<br>而是四个小步骤。</h2>
+        <p>先知道自己现在在哪一步，再处理眼前的问题。Workshop 会沿着这条路线现场演示。</p>
+      </div>
+
+      <div class="roadmap-grid">
+        <article class="roadmap-card reveal">
+          <span class="card-number">01</span>
+          <div class="roadmap-icon" aria-hidden="true">⌕</div>
+          <p class="card-kicker">CHECK</p>
+          <h3>确认课程要求</h3>
+          <p>看清 major、common core、prerequisite 与学分要求，避免从错误的课程清单出发。</p>
+          <span class="mini-note">Program → Requirement → Course</span>
+        </article>
+        <article class="roadmap-card reveal">
+          <span class="card-number">02</span>
+          <div class="roadmap-icon" aria-hidden="true">⌗</div>
+          <p class="card-kicker">PLAN</p>
+          <h3>拼出可行课表</h3>
+          <p>比较 section、时间、workload 和备选方案，把冲突在正式选课前解决。</p>
+          <span class="mini-note">Plan A + Plan B + Plan C</span>
+        </article>
+        <article class="roadmap-card reveal">
+          <span class="card-number">03</span>
+          <div class="roadmap-icon" aria-hidden="true">↗</div>
+          <p class="card-kicker">ENROLL</p>
+          <h3>在 SIS 完成操作</h3>
+          <p>认识购物车、提交、waitlist 与系统提示，知道每个状态下一步该做什么。</p>
+          <span class="mini-note">Prepare first, click second.</span>
+        </article>
+        <article class="roadmap-card reveal">
+          <span class="card-number">04</span>
+          <div class="roadmap-icon" aria-hidden="true">↺</div>
+          <p class="card-kicker">ADJUST</p>
+          <h3>处理例外情况</h3>
+          <p>quota 满了、时间撞了、先修课不匹配？判断该换课、等待，还是联系 advisor。</p>
+          <span class="mini-note">Waitlist ≠ the end</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="section topics-section" id="topics" aria-labelledby="topicsTitle">
+      <div class="section-heading section-heading-light reveal">
+        <p class="eyebrow"><span>03</span> WHAT WE WILL COVER</p>
+        <h2 id="topicsTitle">把你最担心的部分，<br>变成 Workshop 的重点。</h2>
+        <p>点击卡片查看每个主题。最终内容与时间比例会根据需求调查结果调整。</p>
+      </div>
+
+      <div class="topic-list reveal">
+        <article class="topic-item is-open">
+          <button class="topic-trigger" type="button" aria-expanded="true">
+            <span class="topic-index">A</span><span class="topic-name">SIS 实操 walkthrough</span><span class="topic-tag">LIVE DEMO</span><i aria-hidden="true">＋</i>
+          </button>
+          <div class="topic-panel">
+            <p>从购物车到提交选课，逐步看懂系统状态、错误提示、waitlist 和 swap 的常见用法。</p>
+            <ul><li>选课前检查</li><li>页面状态说明</li><li>现场演示</li></ul>
+          </div>
+        </article>
+        <article class="topic-item">
+          <button class="topic-trigger" type="button" aria-expanded="false">
+            <span class="topic-index">B</span><span class="topic-name">排课与备选方案</span><span class="topic-tag">PLANNING</span><i aria-hidden="true">＋</i>
+          </button>
+          <div class="topic-panel" hidden>
+            <p>用课程要求、时间和 workload 组合出可执行的 Plan A、B、C，而不是只押一套课表。</p>
+            <ul><li>时间冲突</li><li>workload 平衡</li><li>备选 section</li></ul>
+          </div>
+        </article>
+        <article class="topic-item">
+          <button class="topic-trigger" type="button" aria-expanded="false">
+            <span class="topic-index">C</span><span class="topic-name">Quota、Waitlist 与满课</span><span class="topic-tag">HOT TOPIC</span><i aria-hidden="true">＋</i>
+          </button>
+          <div class="topic-panel" hidden>
+            <p>解释不同 quota 的意义、waitlist 的判断方式，以及课程已满时还有哪些合理动作。</p>
+            <ul><li>quota 类型</li><li>waitlist 策略</li><li>何时求助</li></ul>
+          </div>
+        </article>
+        <article class="topic-item">
+          <button class="topic-trigger" type="button" aria-expanded="false">
+            <span class="topic-index">D</span><span class="topic-name">特殊情况与求助路径</span><span class="topic-tag">Q&amp;A</span><i aria-hidden="true">＋</i>
+          </button>
+          <div class="topic-panel" hidden>
+            <p>先修课、转学分、课程限制或系统异常时，分清应该找 course instructor、department 还是 advisor。</p>
+            <ul><li>prerequisite</li><li>credit transfer</li><li>联系模板</li></ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section checklist-section" id="checklist" aria-labelledby="checklistTitle">
+      <div class="checklist-copy reveal">
+        <p class="eyebrow"><span>04</span> BEFORE THE WORKSHOP</p>
+        <h2 id="checklistTitle">带着这五样东西来，<br>现场会更有收获。</h2>
+        <p>勾选完成项，进度会保存在这台设备上。你不必全部准备好；它只是帮你知道下一步。</p>
+        <div class="progress-card" aria-live="polite">
+          <div class="progress-ring" id="progressRing" style="--progress: 0%">
+            <strong id="progressPercent">0%</strong>
+          </div>
+          <div><span>YOUR PREP SCORE</span><p id="progressMessage">从第一项开始吧。</p></div>
+        </div>
+      </div>
+
+      <div class="checklist-card reveal">
+        <span class="paperclip" aria-hidden="true"></span>
+        <div class="checklist-head"><span>ENROLLMENT PREP</span><button id="resetChecklist" type="button">重新开始</button></div>
+        <label class="check-row"><input type="checkbox" data-check-item="requirements"><span class="fake-check" aria-hidden="true"></span><span><strong>课程要求页面</strong><small>找到你的 program / school requirement</small></span><b>01</b></label>
+        <label class="check-row"><input type="checkbox" data-check-item="courses"><span class="fake-check" aria-hidden="true"></span><span><strong>想修课程清单</strong><small>记下 course code 与 section</small></span><b>02</b></label>
+        <label class="check-row"><input type="checkbox" data-check-item="timetable"><span class="fake-check" aria-hidden="true"></span><span><strong>至少一套备选课表</strong><small>Plan A 不成功时还有 Plan B</small></span><b>03</b></label>
+        <label class="check-row"><input type="checkbox" data-check-item="login"><span class="fake-check" aria-hidden="true"></span><span><strong>可登录的 HKUST 账号</strong><small>确认 SIS / Student Center 能打开</small></span><b>04</b></label>
+        <label class="check-row"><input type="checkbox" data-check-item="questions"><span class="fake-check" aria-hidden="true"></span><span><strong>你的具体问题</strong><small>截图或写下系统提示会更好</small></span><b>05</b></label>
+        <p class="hand-note">small steps → less panic :)</p>
+      </div>
+    </section>
+
+    <section class="section faq-section" id="faq" aria-labelledby="faqTitle">
+      <div class="section-heading reveal">
+        <p class="eyebrow"><span>05</span> QUICK ANSWERS</p>
+        <h2 id="faqTitle">先回答几个常见问题。</h2>
+      </div>
+      <div class="faq-grid reveal">
+        <article class="faq-item">
+          <button type="button" aria-expanded="false"><span>Workshop 适合谁参加？</span><i aria-hidden="true">＋</i></button>
+          <div hidden><p>适合仍在规划课程、准备选课、遇到 waitlist / quota / 冲突，或单纯想确认流程的同学。无论你进行到哪一步都可以参加。</p></div>
+        </article>
+        <article class="faq-item">
+          <button type="button" aria-expanded="false"><span>需要提前懂 SIS 吗？</span><i aria-hidden="true">＋</i></button>
+          <div hidden><p>不需要。我们会从关键页面和状态开始讲；如果能提前登录并准备好自己的课程清单，现场会更容易跟上。</p></div>
+        </article>
+        <article class="faq-item">
+          <button type="button" aria-expanded="false"><span>可以问自己专业的课程吗？</span><i aria-hidden="true">＋</i></button>
+          <div hidden><p>可以在调查中写下 course code 和具体问题。我们会整理共性问题；涉及个人学术决定时，仍以 school / department / advisor 的正式意见为准。</p></div>
+        </article>
+        <article class="faq-item">
+          <button type="button" aria-expanded="false"><span>调查中的资料会公开吗？</span><i aria-hidden="true">＋</i></button>
+          <div hidden><p>不会公开姓名、邮箱或可识别身份的自由回答。网页只会使用汇总结果，以及获得明确匿名引用同意的问题。</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="survey-section" id="survey" aria-labelledby="surveyTitle">
+      <svg class="survey-squiggle" viewBox="0 0 200 90" aria-hidden="true"><path d="M4 65c23-66 54 15 78-35 20-43 53 54 109-18"/><path d="m176 8 15 4-8 13"/></svg>
+      <div class="survey-copy reveal">
+        <p class="eyebrow"><span>06</span> HELP SHAPE THE WORKSHOP</p>
+        <h2 id="surveyTitle">你遇到的问题，<br>就是我们要准备的内容。</h2>
+        <p>调查约需 3–5 分钟。请使用 <strong>@connect.ust.hk</strong> 账号填写；你的回复只用于 Workshop 筹备。</p>
+      </div>
+      <div class="survey-action reveal">
+        <a class="button button-dark" href="#survey" data-survey-link>打开 Microsoft Forms <span aria-hidden="true">↗</span></a>
+        <span>15 questions · HKUST Connect only</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div><strong>HKUST Enrollment Workshop</strong><span>Made by students, for students.</span></div>
+    <p>内容仅作同学经验分享；正式选课政策以 HKUST 官方资料及 advisor 意见为准。</p>
+    <a href="#home">BACK TO TOP ↑</a>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
